@@ -46,6 +46,8 @@ for (const l of LINKS) {
 }
 
 const sectionIds = renderCV($('#cv'), $('#nav'), CONTENT);
+// "see more" lands on whichever section comes first
+if (sectionIds.length) $('.more')?.setAttribute('href', '#' + sectionIds[0]);
 const cvMotion = () => initCVMotion({ gsap, ScrollTrigger, bg, reduced: RM, ids: sectionIds });
 
 if (!FINE) hint.textContent = 'tap the skull';
