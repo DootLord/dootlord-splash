@@ -11,7 +11,7 @@ export const CONTENT = {
     // Buttons under the title. Leave empty to hide the row.
     links: [
       { label: 'Blog', href: 'blog/' },
-      { label: 'Signal Lab', href: 'https://signal-lab.dootlord.meme' },
+      { label: 'Signal Lab', href: 'https://signal-lab.fyi/' },
       { label: 'GitHub', href: 'https://github.com/DootLord' },
     ],
     // One is picked at random per skull click. A static page can't list a
@@ -32,7 +32,7 @@ export const CONTENT = {
       "What's coming up next",
       'Made for developers who want to stay up to date',
     ],
-    href: 'https://signal-lab.dootlord.meme',
+    href: 'https://signal-lab.fyi/',
     cta: 'Visit Signal Lab',
   },
 
