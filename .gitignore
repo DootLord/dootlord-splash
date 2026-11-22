@@ -1,1 +1,4 @@
 tools/vault-posts-path.txt
+
+# The business card carries a real name and email; keep it out of the public repo and site.
+tools/business-card*

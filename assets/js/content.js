@@ -11,12 +11,29 @@ export const CONTENT = {
     // Buttons under the title. Leave empty to hide the row.
     links: [
       { label: 'Blog', href: 'blog/' },
+      { label: 'Signal Lab', href: 'https://signal-lab.dootlord.meme' },
       { label: 'GitHub', href: 'https://github.com/DootLord' },
     ],
     // One is picked at random per skull click. A static page can't list a
     // folder, so add new files from audio/ here.
     sounds: ['audio/doot-dan.mp3', 'audio/doot-becca.mp3', 'audio/doot-jack.mp3'],
     soundVolume: 0.7,
+  },
+
+  /* ---------- featured (shown first, right after the splash) ---------- */
+  // Set to null to hide the section.
+  featured: {
+    kicker: 'now live',
+    name: 'Signal Lab',
+    tagline: 'Stay ahead of what developers are building with next.',
+    blurb: 'Signal Lab keeps developers up to date on current and upcoming tech trends, so you can stay current without digging through the noise yourself.',
+    points: [
+      "What's trending in tech right now",
+      "What's coming up next",
+      'Made for developers who want to stay up to date',
+    ],
+    href: 'https://signal-lab.dootlord.meme',
+    cta: 'Visit Signal Lab',
   },
 
   /* ---------- about / background ---------- */

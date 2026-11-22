@@ -124,7 +124,7 @@ function head({ title, description, url, image = SOCIAL_IMAGE, type = 'website',
 
 /* ---------- homepage ---------- */
 
-const { about, skills, experience, projects, personal, contact } = CONTENT;
+const { featured, about, skills, experience, projects, personal, contact } = CONTENT;
 const homeTitle = `${about.name} — Full-Stack Software Engineer`;
 const homeDesc = `${about.name} is a ${about.role.toLowerCase()} with 8+ years of experience in TypeScript, Node.js, React and AWS. CV, projects and a blog about code and games.`;
 
@@ -146,7 +146,13 @@ const homeHead = head({
   }),
 });
 
-const homeBody = `
+const homeBody = `${featured?.href ? `
+<section id="featured"><h2><a href="${esc(featured.href)}">${esc(featured.name)}</a></h2>
+${featured.tagline ? `<p>${esc(featured.tagline)}</p>` : ''}
+${featured.blurb ? `<p>${esc(featured.blurb)}</p>` : ''}
+${featured.points?.length ? `<ul>${featured.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+<p><a href="${esc(featured.href)}">${esc(featured.cta || featured.name)}</a></p>
+</section>` : ''}
 <section id="about"><h2>About ${esc(about.name)}</h2>
 ${about.bio.map((p) => `<p>${esc(p)}</p>`).join('\n')}
 </section>
@@ -157,7 +163,7 @@ ${skills.map((g) => `<h3>${esc(g.group)}</h3><ul>${g.items.map((i) => `<li>${esc
 ${experience.map((e) => `<h3>${esc(e.role)}, ${esc(e.company)} (${esc(e.period)})</h3><p>${esc(e.summary)}</p>${e.points.length ? `<ul>${e.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}`).join('\n')}
 </section>
 <section id="projects"><h2>Projects</h2>
-${projects.map((p) => `<h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p>`).join('\n')}
+${projects.map((p) => `<h3>${p.href ? `<a href="${esc(p.href)}">${esc(p.name)}</a>` : esc(p.name)}</h3><p>${esc(p.blurb)}</p>`).join('\n')}
 </section>
 <section id="personal"><h2>Beyond the day job</h2>
 ${personal.map((p) => `<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>`).join('\n')}
