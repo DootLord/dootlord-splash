@@ -2,8 +2,9 @@
 // Used by entries in content.js with `card: 'real3d'`.
 //
 // The library lives in assets/vendor/real3d/ (copied from real3d's dist/).
-// Without it, or without WebGL2, the card keeps the site's normal panel look
-// and the controls, which would have nothing to change, are removed.
+// Without it, or in browsers with no WebGL2, the card keeps the site's normal
+// panel look and the controls are removed. If WebGL2 exists but won't start,
+// real3d uses its plain CSS look and style.css keeps the controls hidden.
 
 const VENDOR = new URL('../vendor/real3d/', import.meta.url);
 const MATERIALS = ['iron', 'brass', 'stone', 'wood'];
@@ -36,16 +37,11 @@ const load = (tag, attrs) => new Promise((resolve, reject) => {
   document.head.append(el);
 });
 
-const hasWebGL2 = () => {
-  const gl = document.createElement('canvas').getContext('webgl2');
-  gl?.getExtension('WEBGL_lose_context')?.loseContext();
-  return !!gl;
-};
-
 async function start(card) {
   const controls = card.querySelector('.r3d-try');
   try {
-    if (!hasWebGL2()) throw new Error('no WebGL2');
+    // don't create a context to find out: that alone stalls Firefox for ~200ms
+    if (!window.WebGL2RenderingContext) throw new Error('no WebGL2');
     await load('link', { rel: 'stylesheet', href: new URL('real3d.css', VENDOR).href });
     await load('script', { src: new URL('real3d.js', VENDOR).href });
   } catch {

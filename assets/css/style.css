@@ -842,6 +842,8 @@ a.feature:hover .btn, a.feature:focus-visible .btn {
   align-items: center;
   gap: 18px 32px;
 }
+/* nothing for them to change until the library has drawn the card */
+.feature-r3d:not([data-r3d-ready]) .r3d-try { visibility: hidden; }
 .r3d-lamp-level { display: inline-flex; align-items: center; gap: 12px; }
 .r3d-lamp-level [data-r3d] { width: 170px; }
 
