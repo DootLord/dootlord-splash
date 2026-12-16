@@ -146,13 +146,13 @@ const homeHead = head({
   }),
 });
 
-const homeBody = `${featured?.href ? `
-<section id="featured"><h2><a href="${esc(featured.href)}">${esc(featured.name)}</a></h2>
-${featured.tagline ? `<p>${esc(featured.tagline)}</p>` : ''}
-${featured.blurb ? `<p>${esc(featured.blurb)}</p>` : ''}
-${featured.points?.length ? `<ul>${featured.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
-<p><a href="${esc(featured.href)}">${esc(featured.cta || featured.name)}</a></p>
-</section>` : ''}
+const homeBody = `${(featured || []).filter((f) => f.href).map((f) => `
+<section id="${esc(f.id)}"><h2><a href="${esc(f.href)}">${esc(f.name)}</a></h2>
+${f.tagline ? `<p>${esc(f.tagline)}</p>` : ''}
+${f.blurb ? `<p>${esc(f.blurb)}</p>` : ''}
+${f.points?.length ? `<ul>${f.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+<p><a href="${esc(f.href)}">${esc(f.cta || f.name)}</a></p>
+</section>`).join('')}
 <section id="about"><h2>About ${esc(about.name)}</h2>
 ${about.bio.map((p) => `<p>${esc(p)}</p>`).join('\n')}
 </section>

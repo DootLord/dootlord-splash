@@ -112,10 +112,12 @@ static pages, manifest and Markdown stay in sync.
 - `assets/js/content.js` — everything the CV says
 - `assets/js/main.js` — splash: GSAP intro, idle and click animation
 - `assets/js/cv.js` — renders the CV sections and their scroll-driven motion
+- `assets/js/real3d-card.js` — the featured real3d card, drawn with the library itself
 - `assets/js/blog.js` — loads posts, turns Markdown into themed blocks, animates them
 - `assets/js/bg.js` — low-resolution canvas background (rings, rainbows, sparkles, bones)
 - `assets/css/style.css` — shared layout and pixel styling, including a plain print stylesheet
 - `assets/css/blog.css` — blog list and post styling
 - `assets/vendor/` — GSAP 3.13 (ScrambleText, ScrollTrigger, ScrollTo), marked and highlight.js, served locally
+- `assets/vendor/real3d/` — copy of `real3d.js` and `real3d.css` from the real3d repo's `dist/`; copy them again to update
 - `assets/img/social-preview.png` — default social sharing image; `tools/social-preview.html` is its source, built from the site's own CSS and background (re-render steps are in a comment at its top)
 - `audio/` — doot sounds, listed in `content.js`

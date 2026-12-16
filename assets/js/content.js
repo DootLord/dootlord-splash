@@ -21,20 +21,39 @@ export const CONTENT = {
   },
 
   /* ---------- featured (shown first, right after the splash) ---------- */
-  // Set to null to hide the section.
-  featured: {
-    kicker: 'now live',
-    name: 'Signal Lab',
-    tagline: 'Stay ahead of what developers are building with next.',
-    blurb: 'Signal Lab keeps developers up to date on current and upcoming tech trends, so you can stay current without digging through the noise yourself.',
-    points: [
-      "What's trending in tech right now",
-      "What's coming up next",
-      'Made for developers who want to stay up to date',
-    ],
-    href: 'https://signal-lab.fyi/',
-    cta: 'Visit Signal Lab',
-  },
+  // Each entry gets its own section and nav link, in this order. `id` is its
+  // #anchor, so keep it unique. Leave the list empty to show none.
+  featured: [
+    {
+      id: 'real3d',
+      card: 'real3d', // drawn with the library itself, see real3d-card.js
+      kicker: 'in development',
+      name: 'real3d',
+      tagline: 'Retro 3D pixel art for the web.',
+      blurb: 'A library of buttons, sliders, panels and other interface pieces that look like chunky pixel art but are really small 3D scenes, lit in real time by a lamp that follows your pointer.',
+      points: [
+        'Brass, steel, stone, wood and more, with real shadows',
+        'Sparks, smoke and fire effects',
+        'Works with plain HTML or React',
+      ],
+      href: 'https://real3d.dootlord.meme/',
+      cta: 'Visit real3d',
+    },
+    {
+      id: 'signal-lab',
+      kicker: 'now live',
+      name: 'Signal Lab',
+      tagline: 'Stay ahead of what developers are building with next.',
+      blurb: 'Signal Lab keeps developers up to date on current and upcoming tech trends, so you can stay current without digging through the noise yourself.',
+      points: [
+        "What's trending in tech right now",
+        "What's coming up next",
+        'Made for developers who want to stay up to date',
+      ],
+      href: 'https://signal-lab.fyi/',
+      cta: 'Visit Signal Lab',
+    },
+  ],
 
   /* ---------- about / background ---------- */
   about: {

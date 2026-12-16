@@ -1,6 +1,8 @@
 // The CV half of the site: renders the sections from content.js and wires up
 // the scroll-driven motion (splash hand-off, sticky bar, reveals, spine).
 
+import { real3dCard, initReal3dCard } from './real3d-card.js';
+
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const has = (a) => Array.isArray(a) && a.length > 0;
 
@@ -35,26 +37,26 @@ const head = (n, kicker, title) => `
     <span class="bone-rule" aria-hidden="true"></span>
   </header>`;
 
+// one section per entry in content.js's `featured` list
+const featureSection = (f) => ({
+  id: f.id, nav: f.name, kicker: 'featured', cls: 'sec-feature',
+  show: () => !!f.href,
+  body: () => f.card === 'real3d' ? real3dCard(f, esc) : `
+    <a class="panel feature reveal" href="${esc(f.href)}" rel="noopener">
+      <div class="feature-main">
+        <p class="feature-badge"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${esc(f.kicker || 'new')}</p>
+        ${f.tagline ? `<p class="feature-tagline">${esc(f.tagline)}</p>` : ''}
+        ${f.blurb ? `<p>${esc(f.blurb)}</p>` : ''}
+        ${has(f.points) ? `<ul class="points">${f.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+      </div>
+      <div class="feature-cta">
+        <span class="btn">${esc(f.cta || 'Visit')} &gt;</span>
+        <span class="feature-url">${esc(f.href.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span>
+      </div>
+    </a>`,
+});
+
 const SECTIONS = [
-  {
-    id: 'featured', nav: 'Signal Lab', kicker: 'featured',
-    navLabel: (c) => c.featured.name,
-    title: (c) => c.featured.name,
-    show: (c) => !!c.featured && !!c.featured.href,
-    body: ({ featured: f }) => `
-      <a class="panel feature reveal" href="${esc(f.href)}" rel="noopener">
-        <div class="feature-main">
-          <p class="feature-badge"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${esc(f.kicker || 'new')}</p>
-          ${f.tagline ? `<p class="feature-tagline">${esc(f.tagline)}</p>` : ''}
-          ${f.blurb ? `<p>${esc(f.blurb)}</p>` : ''}
-          ${has(f.points) ? `<ul class="points">${f.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
-        </div>
-        <div class="feature-cta">
-          <span class="btn">${esc(f.cta || 'Visit')} &gt;</span>
-          <span class="feature-url">${esc(f.href.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span>
-        </div>
-      </a>`,
-  },
   {
     id: 'about', nav: 'About', kicker: 'character sheet',
     show: (c) => !!c.about,
@@ -181,13 +183,14 @@ export function installSprites() {
 
 export function renderCV(root, nav, content) {
   installSprites();
-  const shown = SECTIONS.filter((s) => s.show(content));
+  const shown = [...(content.featured || []).map(featureSection), ...SECTIONS].filter((s) => s.show(content));
   root.innerHTML = shown.map((s, i) => `
-    <section class="sec" id="${s.id}" aria-label="${esc(s.title ? s.title(content) : s.nav)}">
-      ${head(i + 1, s.kicker, s.title ? s.title(content) : s.nav)}
+    <section class="sec${s.cls ? ` ${s.cls}` : ''}" id="${esc(s.id)}" aria-label="${esc(s.nav)}">
+      ${head(i + 1, s.kicker, s.nav)}
       ${s.body(content)}
     </section>`).join('');
-  nav.innerHTML = shown.map((s) => `<a href="#${s.id}">${esc(s.navLabel ? s.navLabel(content) : s.nav)}</a>`).join('') + '<a href="blog/">Blog</a>';
+  nav.innerHTML = shown.map((s) => `<a href="#${esc(s.id)}">${esc(s.nav)}</a>`).join('') + '<a href="blog/">Blog</a>';
+  initReal3dCard();
   return shown.map((s) => s.id);
 }
 
