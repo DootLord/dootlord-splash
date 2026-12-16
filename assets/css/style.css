@@ -29,7 +29,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scrollbar-color: #2f8f72 var(--bg); }
+/* hidden here too, or body's clip moves to the viewport and the real3d card's shadows widen the page */
+html { overflow-x: hidden; scrollbar-color: #2f8f72 var(--bg); }
 
 body {
   margin: 0;
@@ -828,8 +829,6 @@ a.feature:hover .btn, a.feature:focus-visible .btn {
 }
 
 /* the real3d card: the library draws the panel and controls (see real3d-card.js) */
-
-body:has(.feature-r3d) { overflow-x: clip; } /* its shadows reach past the card */
 
 .feature-r3d[data-r3d-ready] { border-color: transparent; box-shadow: none; color: var(--r3d-on-surface); }
 .feature-r3d .feature-main { min-width: 0; }

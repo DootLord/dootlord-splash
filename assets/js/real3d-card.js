@@ -50,6 +50,8 @@ async function start(card) {
     await load('script', { src: new URL('real3d.js', VENDOR).href });
   } catch {
     controls.remove();
+    card.querySelector('.feature-cta a').classList.add('btn');
+    card.querySelector('[data-r3d="badge"]').classList.add('feature-badge');
     return;
   }
   controls.addEventListener('input', ({ target }) => {
